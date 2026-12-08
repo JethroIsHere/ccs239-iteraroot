@@ -1,5 +1,6 @@
 """Exercise actual Streamlit form and result behavior without a browser."""
 
+import json
 from pathlib import Path
 import unittest
 
@@ -34,6 +35,61 @@ class ApplicationTests(unittest.TestCase):
         self.assertFalse(app.exception)
         self.assertEqual(len(app.success), 1)
         self.assertEqual(len(app.session_state["run"]["results"]), 1)
+
+    def test_graphs_tab_shows_the_charts_for_each_method(self):
+        shared = {"Function and final estimates", "Estimate at each iteration"}
+        cobweb = {"Fixed Point Cobweb — Step 0"}
+        for method, expected in (
+            ("Newton–Raphson", shared),
+            ("Fixed Point Iteration", shared | cobweb),
+            ("Compare both", shared | cobweb),
+        ):
+            with self.subTest(method=method):
+                app = self.start()
+                app.radio(key="method").set_value(method)
+                app = run_calculation(app)
+                self.assertFalse(app.exception)
+                graphs = next(tab for tab in app.tabs if tab.label == "Graphs")
+                charts = graphs.get("plotly_chart")
+                titles = [json.loads(chart.proto.spec)["layout"]["title"]["text"] for chart in charts]
+                self.assertCountEqual(titles, expected)
+                self.assertEqual(len(app.get("plotly_chart")), len(charts))
+
+    def test_cobweb_navigation_and_reset_on_new_calculation(self):
+        app = self.start()
+        app.number_input(key="max_iterations").set_value(1)
+        app = run_calculation(app)
+        previous = "fixed_point_cobweb_previous"
+        forward = "fixed_point_cobweb_next"
+        self.assertTrue(app.button(key=previous).disabled)
+        self.assertFalse(app.button(key=forward).disabled)
+
+        app.button(key=forward).click().run()
+        self.assertFalse(app.button(key=previous).disabled)
+        self.assertTrue(app.button(key=forward).disabled)
+        self.assertTrue(any("1 of 1" in item.value for item in app.markdown))
+
+        app.button(key=previous).click().run()
+        self.assertTrue(app.button(key=previous).disabled)
+        self.assertFalse(app.button(key=forward).disabled)
+
+        app.button(key=forward).click().run()
+        app = run_calculation(app)
+        self.assertTrue(any("0 of 1" in item.value for item in app.markdown))
+        self.assertTrue(app.button(key=previous).disabled)
+        self.assertFalse(app.button(key=forward).disabled)
+
+    def test_cobweb_with_an_exact_starting_root_has_no_steps(self):
+        app = self.start()
+        app.radio(key="method").set_value("Fixed Point Iteration")
+        app.text_input(key="f_source").set_value("x - 1")
+        app.text_input(key="g_source").set_value("(x + 1) / 2")
+        app.number_input(key="x0").set_value(1.0)
+        app = run_calculation(app)
+        self.assertFalse(app.exception)
+        self.assertTrue(any("0 of 0" in item.value for item in app.markdown))
+        self.assertTrue(app.button(key="fixed_point_cobweb_previous").disabled)
+        self.assertTrue(app.button(key="fixed_point_cobweb_next").disabled)
 
     def test_invalid_new_input_clears_old_results(self):
         app = run_calculation(self.start())

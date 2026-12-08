@@ -194,6 +194,8 @@ def render_cobweb(
     left: float,
     right: float,
     key: str = "fixed_point_cobweb",
+    *,
+    reset_step: bool = False,
 ) -> None:
     """Display the interactive cobweb plot in Streamlit."""
 
@@ -205,29 +207,33 @@ def render_cobweb(
 
     maximum = result.iterations
     state_key = f"{key}_selected_step"
-
+    if reset_step:
+        st.session_state[state_key] = 0
     selected = int(st.session_state.get(state_key, 0))
     selected = min(max(selected, 0), maximum)
+
+    def select_step(step: int) -> None:
+        st.session_state[state_key] = step
 
     previous_col, next_col = st.columns(2)
 
     with previous_col:
-        if st.button(
+        st.button(
             "← Previous step",
             disabled=selected == 0,
             key=f"{key}_previous",
-        ):
-            selected -= 1
+            on_click=select_step,
+            args=(selected - 1,),
+        )
 
     with next_col:
-        if st.button(
+        st.button(
             "Next step →",
             disabled=selected >= maximum,
             key=f"{key}_next",
-        ):
-            selected += 1
-
-    st.session_state[state_key] = selected
+            on_click=select_step,
+            args=(selected + 1,),
+        )
 
     st.markdown(f"**Completed updates: {selected} of {maximum}**")
 
