@@ -2,7 +2,15 @@
 
 ## Team members
 
-To be completed by the group in the required format: Last Name, First Name Middle Initial.
+- Alorro, Kurt Allen R.
+- Bocala, Duke Salfred B.
+- Dañocup, Jethro Roland T.
+- Maravilla, Christine Joy D.
+- Senibalo, Jazylle Mae B.
+
+## A4 project documentation
+
+[Printable PDF](IteraRoot_CCS239_Project_Documentation_A4.pdf) · [Editable Word document](IteraRoot_CCS239_Project_Documentation_A4.docx)
 
 ## Project overview
 
@@ -26,7 +34,7 @@ The application automates repeated calculations while preserving a visible recor
 - Explicit `g(x)` input and a local derivative diagnostic for Fixed Point Iteration.
 - User-controlled step tolerance, residual tolerance, and iteration limit.
 - Iteration tables with CSV download.
-- Function and estimate-history graphs.
+- Function and estimate-history graphs, plus a step-by-step cobweb plot for Fixed Point Iteration.
 - Built-in examples showing successful and unsuccessful convergence.
 - Clear handling of zero derivatives, domain errors, cycles, stagnation, and iteration limits.
 
