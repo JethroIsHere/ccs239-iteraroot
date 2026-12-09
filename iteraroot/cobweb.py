@@ -13,14 +13,13 @@ import plotly.graph_objects as go
 import streamlit as st
 
 from iteraroot.solvers import SolveResult
-
-
-# Default colors, adjustable to Kurt's final interface design.
-CURVE_COLOR = "#087e8b"
-DIAGONAL_COLOR = "#8796a5"
-STEP_COLOR = "#d67b21"
-PREVIOUS_COLOR = "#b3c7cd"
-
+from iteraroot.theme import (
+    AXIS_GUIDE as DIAGONAL_COLOR,
+    CURVE_COLOR,
+    FIXED_POINT_COLOR as STEP_COLOR,
+    FIXED_POINT_PREV as PREVIOUS_COLOR,
+    apply_telemetry_layout,
+)
 
 def cobweb_segments(result: SolveResult, step: int):
     """Return the path coordinates through the selected update.
@@ -166,9 +165,6 @@ def make_cobweb_figure(
         )
 
     fig.update_layout(
-        title=f"Fixed Point Cobweb — Step {completed}",
-        template="plotly_white",
-        height=520,
         xaxis=dict(
             title="x",
             range=[lower, upper],
@@ -180,9 +176,11 @@ def make_cobweb_figure(
             scaleanchor="x",
             scaleratio=1,
         ),
-        legend=dict(orientation="h"),
-        margin=dict(l=30, r=20, t=60, b=30),
-        hovermode="closest",
+    )
+    apply_telemetry_layout(
+        fig,
+        title=f"Fixed Point Cobweb — Step {completed}",
+        height=440,
     )
 
     return fig

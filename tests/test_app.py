@@ -143,6 +143,29 @@ class ApplicationTests(unittest.TestCase):
         self.assertTrue(results[0].converged)
         self.assertEqual(results[1].status, "zero_derivative")
 
+    def test_try_cubic_example_runs_compare_mode_with_expected_counts(self):
+        app = self.start()
+        app.button(key="try_cubic_example").click().run()
+        self.assertFalse(app.exception)
+        self.assertEqual(len(app.success), 2)
+        self.assertEqual(len(app.dataframe), 2)
+        results = app.session_state["run"]["results"]
+        self.assertEqual(results[0].iterations, 39)
+        self.assertEqual(results[1].iterations, 4)
+        self.assertAlmostEqual(results[0].estimate, 0.6823278, places=6)
+        self.assertAlmostEqual(results[1].estimate, 0.6823278, places=6)
 
+    def test_try_cubic_example_resets_step_plots(self):
+        app = self.start()
+        app.button(key="try_cubic_example").click().run()
+        app.button(key="fixed_point_cobweb_next").click().run()
+        app.button(key="newton_tangent_next").click().run()
+        self.assertTrue(any("1 of 39" in item.value for item in app.markdown))
+        self.assertTrue(any("1 of 4" in item.value for item in app.markdown))
+
+        app.button(key="try_cubic_example").click().run()
+        self.assertTrue(any("0 of 39" in item.value for item in app.markdown))
+        self.assertTrue(any("0 of 4" in item.value for item in app.markdown))
+        
 if __name__ == "__main__":
     unittest.main()
