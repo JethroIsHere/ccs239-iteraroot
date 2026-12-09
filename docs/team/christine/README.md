@@ -4,10 +4,10 @@ Build a step-through plot that shows how applying `g(x)` to the current estimate
 
 ## Tasks
 
-- [ ] Draw the iteration function `y = g(x)` and the diagonal `y = x` on the same axes. Label both curves.
-- [ ] Use successive entries in `SolveResult.history`. For the first update, start at `(x₀, 0)`, move vertically to `(x₀, x₁)`, then horizontally to `(x₁, x₁)`. Each later step starts on the diagonal.
-- [ ] Let the viewer move forward and backward through completed updates. Label the selected step and its two estimates so Jazylle can check them against the iteration table. If there are zero updates, show the starting state.
-- [ ] Put the plot in its own module, such as `iteraroot/cobweb.py`. Use the fixed point style agreed with Kurt. Give Jethro the module and a short example of how to display it.
+- [x] Draw the iteration function `y = g(x)` and the diagonal `y = x` on the same axes. Label both curves.
+- [x] Use successive entries in `SolveResult.history`. For the first update, start at `(x₀, 0)`, move vertically to `(x₀, x₁)`, then horizontally to `(x₁, x₁)`. Each later step starts on the diagonal.
+- [x] Let the viewer move forward and backward through completed updates. Label the selected step and its two estimates so Jazylle can check them against the iteration table. If there are zero updates, show the starting state.
+- [x] Put the plot in its own module, such as `iteraroot/cobweb.py`. Use the fixed point style agreed with Kurt. Give Jethro the module and a short example of how to display it.
 
 ## Demo and handoff
 

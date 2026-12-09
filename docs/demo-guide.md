@@ -25,11 +25,11 @@ The first fixed point update is `g(0.5)=0.8`. The first Newton update is `0.5 - 
 
 ## 4. Inspect tables and graphs
 
-Open **Iteration tables**, identify the first updates, and download a CSV. In **Graphs**, show the function's zero crossing and each method's progression.
+Open **Iteration tables**, identify the first updates, and download a CSV. In **Graphs**, step through the Fixed Point cobweb plot (vertical move to `y = g(x)`, horizontal move to `y = x`) and the Newton–Raphson tangent plot (the next estimate is where the tangent crosses the x-axis), then show the function's zero crossing and each method's progression.
 
 ## 5. Demonstrate a failure clearly
 
-Load **Newton zero derivative**. The initial guess is zero for `f(x)=x^2-2`, so Newton's derivative is zero and the method stops with a clear explanation. Fixed Point Iteration uses its separate update function and can still converge in this example.
+Load **Newton zero derivative**. The initial guess is zero for `f(x)=x^2-2`, so Newton's derivative is zero, the tangent plot shows the horizontal tangent that never crosses the x-axis, and the method stops with a clear explanation. Fixed Point Iteration uses its separate update function and can still converge in this example.
 
 Optionally load **Fixed point divergence** to show that equivalent rearrangements can behave differently. Do not imply every rearrangement or starting point converges.
 

@@ -34,7 +34,7 @@ The application automates repeated calculations while preserving a visible recor
 - Explicit `g(x)` input and a local derivative diagnostic for Fixed Point Iteration.
 - User-controlled step tolerance, residual tolerance, and iteration limit.
 - Iteration tables with CSV download.
-- Function and estimate-history graphs, plus a step-by-step cobweb plot for Fixed Point Iteration.
+- Function and estimate-history graphs, a step-by-step cobweb plot for Fixed Point Iteration, and a step-by-step tangent plot for Newton–Raphson.
 - Built-in examples showing successful and unsuccessful convergence.
 - Clear handling of zero derivatives, domain errors, cycles, stagnation, and iteration limits.
 
