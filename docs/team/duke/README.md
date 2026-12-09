@@ -4,10 +4,10 @@ Build a step-through plot that shows why Newton’s next estimate is the point w
 
 ## Tasks
 
-- [ ] Plot `y = f(x)` and the x-axis. At the selected estimate `xₙ`, mark `(xₙ, f(xₙ))` and draw the tangent using the derivative already calculated by the app.
-- [ ] Mark the tangent’s x-intercept as `(xₙ₊₁, 0)`. Use the current and next entries in `SolveResult.history` to keep the step labels and iteration table in sync.
-- [ ] Let the viewer move forward and backward through completed updates. When a zero derivative stops the method, show the point, horizontal tangent, and stopping reason. Only draw a next-estimate marker when the solver produced an update.
-- [ ] Put the plot in its own module, such as `iteraroot/newton_plot.py`. Use the Newton style agreed with Kurt. Give Jethro the module and a short example of how to display it.
+- [x] Plot `y = f(x)` and the x-axis. At the selected estimate `xₙ`, mark `(xₙ, f(xₙ))` and draw the tangent using the derivative already calculated by the app.
+- [x] Mark the tangent’s x-intercept as `(xₙ₊₁, 0)`. Use the current and next entries in `SolveResult.history` to keep the step labels and iteration table in sync.
+- [x] Let the viewer move forward and backward through completed updates. When a zero derivative stops the method, show the point, horizontal tangent, and stopping reason. Only draw a next-estimate marker when the solver produced an update.
+- [x] Put the plot in its own module, such as `iteraroot/newton_plot.py`. Use the Newton style agreed with Kurt. Give Jethro the module and a short example of how to display it.
 
 ## Demo and handoff
 

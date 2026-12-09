@@ -13,6 +13,7 @@ from iteraroot.examples import EXAMPLES
 from iteraroot.expressions import EvaluationError, ExpressionError, X, parse_expression
 from iteraroot.solvers import SolveResult, fixed_point, newton_raphson
 from iteraroot.cobweb import render_cobweb
+from iteraroot.newton_plot import render_newton
 
 st.set_page_config(page_title="IteraRoot | CCS 239", page_icon="📐", layout="wide")
 
@@ -175,6 +176,21 @@ if "run" in st.session_state:
             render_cobweb(
                 g=run["g"],
                 result=fixed_result,
+                left=run["left"],
+                right=run["right"],
+                reset_step=submitted,
+            )
+
+        newton_result = next(
+            (result for result in run["results"] if result.method == "Newton–Raphson"),
+            None,
+        )
+        if newton_result is not None:
+            st.markdown("### Newton–Raphson — Tangent Visualization")
+            render_newton(
+                f=run["f"],
+                derivative=run["derivative"],
+                result=newton_result,
                 left=run["left"],
                 right=run["right"],
                 reset_step=submitted,

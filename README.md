@@ -4,7 +4,7 @@ CCS 239 — Optimization Theory and Application · Final-term group project
 
 IteraRoot is a Python and Streamlit application for learning and comparing **Fixed Point Iteration (#3)** and **Newton–Raphson for Root-finding (#6)**. It accepts a function, starting guess, and tolerances, computes the iterations explicitly, and displays root estimates, tables, and graphs.
 
-## Current starter
+## Features
 
 - Run either method individually or compare both on the same original equation.
 - Enter polynomial expressions or supported functions such as `sin(x)`, `cos(x)`, and `exp(x)`.
@@ -14,6 +14,7 @@ IteraRoot is a Python and Streamlit application for learning and comparing **Fix
 - Display iteration count, approximate root or last valid estimate, residual, and stopping reason.
 - Inspect iteration tables and download them as CSV.
 - Plot the function and final estimates, and follow the estimates across iterations.
+- Step through the Fixed Point cobweb construction and the Newton–Raphson tangent construction, one update at a time.
 - Try convergent examples, fixed-point divergence, and Newton's zero-derivative case.
 
 ## Run locally
@@ -43,7 +44,7 @@ python -m pip install -r requirements.txt
 python -m streamlit run app.py
 ```
 
-Open the local address printed by Streamlit. A hosted app has not been deployed as part of this starter.
+Open the local address printed by Streamlit. The app runs locally; no hosted deployment is included.
 
 If PowerShell blocks activation, use the virtual environment directly:
 
@@ -89,7 +90,7 @@ For Fixed Point Iteration, `|g'(x0)|` is displayed only as a local hint. A conve
 
 Use explicit multiplication (`2*x`) and either `^` or `**` for powers. Supported names are `x`, `pi`, `e`, `E`, `sin`, `cos`, `tan`, `exp`, `log`, `ln`, and `sqrt`. Only real finite values are accepted. Negative arguments to fractional powers may be outside the supported real evaluation domain.
 
-A restricted AST parser constructs the mathematics explicitly. Raw user input is not passed to `eval`, `sympify`, or `parse_expr`. Input complexity is bounded. This is a classroom starter, not a resource-isolated service for hostile public workloads.
+A restricted AST parser constructs the mathematics explicitly. Raw user input is not passed to `eval`, `sympify`, or `parse_expr`. Input complexity is bounded. This is a classroom project, not a resource-isolated service for hostile public workloads.
 
 ## Checks
 
@@ -97,7 +98,7 @@ A restricted AST parser constructs the mathematics explicitly. Raw user input is
 python -m unittest discover -s tests -v
 ```
 
-The suite checks known roots, initial roots, actual update values, iteration counts, incorrect iteration functions, cycles, failed convergence, zero derivatives, real-domain errors, restricted expression parsing, and the Streamlit form/results flow.
+The suite checks known roots, initial roots, actual update values, iteration counts, incorrect iteration functions, cycles, failed convergence, zero derivatives, real-domain errors, restricted expression parsing, the cobweb and tangent plot data, and the Streamlit form/results flow in every solver mode.
 
 ## Layout
 
@@ -106,6 +107,8 @@ app.py                     Streamlit interface and graphs
 iteraroot/expressions.py     Restricted parser and symbolic differentiation
 iteraroot/solvers.py         Fixed point and Newton–Raphson iterations
 iteraroot/examples.py        Classroom examples
+iteraroot/cobweb.py          Fixed Point cobweb plot (Christine)
+iteraroot/newton_plot.py     Newton–Raphson tangent plot (Duke)
 tests/                    Numerical, parser, and application checks
 docs/project-brief.md      Requirements and rubric mapping
 docs/project-overview.md   Overview and objectives draft
@@ -119,10 +122,10 @@ Jethro coordinates integration and the final demo. Each member’s README lists 
 
 | Member | Assignment |
 | --- | --- |
-| Kurt | [Redesign the Streamlit interface for desktop and mobile](docs/team/kurt/README.md) |
-| Christine | [Build the step-through Fixed Point Iteration cobweb plot](docs/team/christine/README.md) |
-| Duke | [Build the step-through Newton–Raphson tangent plot](docs/team/duke/README.md) |
-| Jazylle | [Verify numerical results and prepare the class demo](docs/team/jazylle/README.md) |
+| Kurt | [Redesign the Streamlit interface for desktop and mobile](docs/team/kurt/README.md) — pending |
+| Christine | [Build the step-through Fixed Point Iteration cobweb plot](docs/team/christine/README.md) — done, merged Dec 7 |
+| Duke | [Build the step-through Newton–Raphson tangent plot](docs/team/duke/README.md) — done, integrated Dec 9 |
+| Jazylle | [Verify numerical results and prepare the class demo](docs/team/jazylle/README.md) — pending |
 
 ## References
 
@@ -130,4 +133,4 @@ Jethro coordinates integration and the final demo. Each member’s README lists 
 - [Streamlit documentation](https://docs.streamlit.io/)
 - [SymPy differentiation documentation](https://docs.sympy.org/latest/tutorials/intro-tutorial/calculus.html)
 
-This starter implements the selected methods for root-finding. Newton–Raphson for optimization (#7) is outside the chosen pair.
+IteraRoot implements the selected methods for root-finding. Newton–Raphson for optimization (#7) is outside the chosen pair.

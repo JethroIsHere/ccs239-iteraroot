@@ -1,6 +1,6 @@
-# Starter Validation
+# Validation
 
-Local validation performed November 17, 2026. This record describes the prepared starter, not a deployed service or a remote GitHub Actions run.
+Local validation first performed November 17, 2026, with updates recorded below. This record describes local checks, not a deployed service; remote results are in [GitHub Actions](https://github.com/JethroIsHere/ccs239-iteraroot/actions).
 
 ## Environment
 
@@ -46,6 +46,10 @@ Settings: absolute step tolerance `1e-6`, residual tolerance `1e-8`, maximum `10
 - A non-converging update reaches the iteration limit without labeling its last estimate as a root.
 - The divergent built-in polynomial iteration eventually exceeds real finite numeric evaluation limits and reports failure.
 
+## Update — December 9, 2026
+
+Christine's Fixed Point cobweb plot was merged on December 7 and the graphs were restored in every solver mode on December 8. Duke's Newton–Raphson tangent plot was integrated into the Graphs tab on December 9, with tests covering the tangent data (first step from `x0 = 0.5`: point `(0.5, -0.375)`, slope `1.75`, next estimate `0.7142857142857143`), step navigation and reset, the zero-derivative case, and the chart set shown in each solver mode. The suite now runs **34 tests**, including nine Streamlit AppTest scenarios.
+
 ## Pending review
 
-The group still needs to confirm the instructor's preferred error convention, add team member details, and review the interface on its presentation device. The test results above are from the local starter. Results for later commits are available in [GitHub Actions](https://github.com/JethroIsHere/ccs239-iteraroot/actions).
+The group still needs to confirm the instructor's preferred error convention, finish Kurt's interface redesign and Jazylle's independent numerical check, and review the interface on its presentation device.

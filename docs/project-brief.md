@@ -9,7 +9,7 @@ The user confirmed this pair and reported that combining methods is permitted. T
 
 ## Source
 
-Requirements transcribed from the assignment screenshots supplied on November 17, 2026. Only visible text is included; the bottom of the final screenshot cuts off additional notes. Screenshots of the meeting are not copied into this repository.
+Requirements transcribed from the assignment screenshots supplied on November 17, 2026, and checked against the instructor's handout PDF (CCS239 Final Term Project, AY 2026–2027) supplied on December 9, 2026.
 
 ## Requirement mapping
 
@@ -23,10 +23,10 @@ Requirements transcribed from the assignment screenshots supplied on November 17
 | Number of iterations | Completed updates, excluding initial row 0 |
 | Approximate root or minimizer | Approximate root on success, last valid estimate on failure |
 | Iteration table if possible | Full table and CSV export |
-| Function graph over a chosen interval | Sampled function plot and final-estimate markers |
+| Function graph over a chosen interval | Sampled function plot, final-estimate markers, step-through cobweb plot (Fixed Point) and tangent plot (Newton–Raphson) |
 | Clear, functional interface | Method selector, examples, explanations, separate result states |
 | Project title in uppercase | Uppercase full title in README and overview |
-| Team names in Last Name, First Name Middle Initial format | Pending group information |
+| Team names in Last Name, First Name Middle Initial format | Five-member roster in `docs/project-overview.md` and the A4 documentation |
 | Brief project overview and objectives/features | `docs/project-overview.md` |
 
 ## Visible grading weights
@@ -47,11 +47,10 @@ The [team assignments](../README.md#group-collaboration) link to each member’s
 
 ## Remaining decisions
 
-- Full team names in the instructor’s required format.
 - Instructor name, submission date, and any further instructions outside the visible screenshots.
 - Whether the instructor requires a particular error formula, stopping convention, or hand-worked sample.
 - Final visual customization and deployment, if requested.
 
-## Starter scope
+## Scope
 
-The starter includes both methods, a comparison mode, automatic first derivatives, explicit input validation, tables, graphs, examples, documentation, and automated checks. It does not attempt to invent a universally convergent rearrangement `g(x)`. It compares two methods independently; it is not a hybrid solver.
+IteraRoot includes both methods, a comparison mode, automatic first derivatives, explicit input validation, tables, graphs, examples, documentation, and automated checks. It does not attempt to invent a universally convergent rearrangement `g(x)`. It compares two methods independently; it is not a hybrid solver.

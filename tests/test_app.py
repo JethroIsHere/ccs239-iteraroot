@@ -39,10 +39,11 @@ class ApplicationTests(unittest.TestCase):
     def test_graphs_tab_shows_the_charts_for_each_method(self):
         shared = {"Function and final estimates", "Estimate at each iteration"}
         cobweb = {"Fixed Point Cobweb — Step 0"}
+        tangent = {"Newton–Raphson Tangent — Step 0"}
         for method, expected in (
-            ("Newton–Raphson", shared),
+            ("Newton–Raphson", shared | tangent),
             ("Fixed Point Iteration", shared | cobweb),
-            ("Compare both", shared | cobweb),
+            ("Compare both", shared | cobweb | tangent),
         ):
             with self.subTest(method=method):
                 app = self.start()
@@ -90,6 +91,38 @@ class ApplicationTests(unittest.TestCase):
         self.assertTrue(any("0 of 0" in item.value for item in app.markdown))
         self.assertTrue(app.button(key="fixed_point_cobweb_previous").disabled)
         self.assertTrue(app.button(key="fixed_point_cobweb_next").disabled)
+
+    def test_newton_tangent_navigation_and_reset_on_new_calculation(self):
+        app = self.start()
+        app.radio(key="method").set_value("Newton–Raphson")
+        app.number_input(key="max_iterations").set_value(1)
+        app = run_calculation(app)
+        previous = "newton_tangent_previous"
+        forward = "newton_tangent_next"
+        self.assertTrue(app.button(key=previous).disabled)
+        self.assertFalse(app.button(key=forward).disabled)
+        self.assertTrue(any("0.7142857143" in item.value for item in app.markdown))
+
+        app.button(key=forward).click().run()
+        self.assertFalse(app.button(key=previous).disabled)
+        self.assertTrue(app.button(key=forward).disabled)
+        self.assertTrue(any("1 of 1" in item.value for item in app.markdown))
+
+        app = run_calculation(app)
+        self.assertTrue(any("0 of 1" in item.value for item in app.markdown))
+        self.assertTrue(app.button(key=previous).disabled)
+        self.assertFalse(app.button(key=forward).disabled)
+
+    def test_newton_tangent_zero_derivative_has_no_next_step(self):
+        app = self.start()
+        app.radio(key="method").set_value("Newton–Raphson")
+        app.text_input(key="f_source").set_value("x^2 - 2")
+        app.number_input(key="x0").set_value(0.0)
+        app = run_calculation(app)
+        self.assertFalse(app.exception)
+        self.assertTrue(app.button(key="newton_tangent_previous").disabled)
+        self.assertTrue(app.button(key="newton_tangent_next").disabled)
+        self.assertTrue(any("horizontal" in item.value for item in app.error))
 
     def test_invalid_new_input_clears_old_results(self):
         app = run_calculation(self.start())
