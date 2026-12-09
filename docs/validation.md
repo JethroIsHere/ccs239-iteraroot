@@ -50,6 +50,29 @@ Settings: absolute step tolerance `1e-6`, residual tolerance `1e-8`, maximum `10
 
 Christine's Fixed Point cobweb plot was merged on December 7 and the graphs were restored in every solver mode on December 8. Duke's Newton–Raphson tangent plot was integrated into the Graphs tab on December 9, with tests covering the tangent data (first step from `x0 = 0.5`: point `(0.5, -0.375)`, slope `1.75`, next estimate `0.7142857142857143`), step navigation and reset, the zero-derivative case, and the chart set shown in each solver mode. The suite now runs **34 tests**, including nine Streamlit AppTest scenarios.
 
+## Independent numerical verification (Jazylle) — December 9, 2026
+
+Independent hand calculations for `f(x) = x^3 + x - 1` starting at `x₀ = 0.5` (with `g(x) = 1/(1 + x^2)` for Fixed Point Iteration, `f′(x) = 3x^2 + 1` for Newton–Raphson, step tolerance `1e-6`, residual tolerance `1e-8`, and maximum `100` iterations) match the application's iteration tables and interactive step-through plots to full displayed precision:
+
+| Method | Update | Hand-calculated estimate | App estimate | Difference |
+| --- | --- | --- | --- | --- |
+| Fixed Point Iteration | 0 | `0.5` | `0.5` | `0` |
+| Fixed Point Iteration | 1 | `0.8` | `0.8` | `0` |
+| Fixed Point Iteration | 2 | `0.6097560975609756` | `0.6097560975609756` | `0` |
+| Fixed Point Iteration | 3 | `0.7289679098005204` | `0.7289679098005204` | `0` |
+| Fixed Point Iteration | 39 (final) | `0.6823278075761247` | `0.6823278075761247` | `0` |
+| Newton–Raphson | 0 | `0.5` | `0.5` | `0` |
+| Newton–Raphson | 1 | `0.7142857142857143` | `0.7142857142857143` | `0` |
+| Newton–Raphson | 2 | `0.6831797235023042` | `0.6831797235023042` | `0` |
+| Newton–Raphson | 3 | `0.6823278907908781` | `0.6823278907908781` | `0` |
+| Newton–Raphson | 4 (final) | `0.6823278038283471` | `0.6823278038283471` | `0` |
+
+### Plot and failure-mode verification
+
+- **Interactive plots (`Graphs` tab):** Stepping through updates `0` to `3` in **Fixed Point Iteration — Cobweb Visualization** (`0.5` → `0.8` → `0.6097560976` → `0.7289679098`) and **Newton–Raphson — Tangent Visualization** (`0.5` → `0.7142857143` → `0.6831797235` → `0.6823278908`) matches the iteration table rows and exact update formulas.
+- **Fixed point divergence (`f(x) = x^2 - 2`, `g(x) = x^2 + x - 2`, `x₀ = 1.5`):** Fixed Point Iteration shows **Stopped without convergence** and reports **Last valid estimate** (without claiming an approximate root) once the iteration exceeds finite real evaluation limits (`x₁ = 1.75`, `x₂ = 2.8125`, `x₃ = 8.72265625`, growing until float overflow).
+- **Newton zero derivative (`f(x) = x^2 - 2`, `x₀ = 0.0`):** Newton–Raphson shows **Stopped without convergence**, displays **Last valid estimate** `0` with **Iterations** `0`, and renders a horizontal tangent (`y = -2`) in the tangent plot explaining that `f'(x) = 0` never crosses the x-axis.
+
 ## Pending review
 
 The group still needs to confirm the instructor's preferred error convention, finish Kurt's interface redesign and Jazylle's independent numerical check, and review the interface on its presentation device.
