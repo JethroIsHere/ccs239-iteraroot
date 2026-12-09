@@ -125,7 +125,7 @@ Jethro coordinates integration and the final demo. Each member’s README lists 
 | Kurt | [Redesign the Streamlit interface for desktop and mobile](docs/team/kurt/README.md) — pending |
 | Christine | [Build the step-through Fixed Point Iteration cobweb plot](docs/team/christine/README.md) — done, merged Dec 7 |
 | Duke | [Build the step-through Newton–Raphson tangent plot](docs/team/duke/README.md) — done, integrated Dec 9 |
-| Jazylle | [Verify numerical results and prepare the class demo](docs/team/jazylle/README.md) — pending |
+| Jazylle | [Verify numerical results and prepare the class demo](docs/team/jazylle/README.md) — done Dec 9 |
 
 ## References
 

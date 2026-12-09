@@ -64,15 +64,15 @@ Independent hand calculations for `f(x) = x^3 + x - 1` starting at `x₀ = 0.5` 
 | Newton–Raphson | 0 | `0.5` | `0.5` | `0` |
 | Newton–Raphson | 1 | `0.7142857142857143` | `0.7142857142857143` | `0` |
 | Newton–Raphson | 2 | `0.6831797235023042` | `0.6831797235023042` | `0` |
-| Newton–Raphson | 3 | `0.6823278907908781` | `0.6823278907908781` | `0` |
+| Newton–Raphson | 3 | `0.6823284233045783` | `0.6823284233045783` | `0` |
 | Newton–Raphson | 4 (final) | `0.6823278038283471` | `0.6823278038283471` | `0` |
 
 ### Plot and failure-mode verification
 
-- **Interactive plots (`Graphs` tab):** Stepping through updates `0` to `3` in **Fixed Point Iteration — Cobweb Visualization** (`0.5` → `0.8` → `0.6097560976` → `0.7289679098`) and **Newton–Raphson — Tangent Visualization** (`0.5` → `0.7142857143` → `0.6831797235` → `0.6823278908`) matches the iteration table rows and exact update formulas.
+- **Interactive plots (`Graphs` tab):** Stepping through updates `0` to `3` in **Fixed Point Iteration — Cobweb Visualization** (`0.5` → `0.8` → `0.6097560976` → `0.7289679098`) and **Newton–Raphson — Tangent Visualization** (`0.5` → `0.7142857143` → `0.6831797235` → `0.6823284233`) matches the iteration table rows and exact update formulas.
 - **Fixed point divergence (`f(x) = x^2 - 2`, `g(x) = x^2 + x - 2`, `x₀ = 1.5`):** Fixed Point Iteration shows **Stopped without convergence** and reports **Last valid estimate** (without claiming an approximate root) once the iteration exceeds finite real evaluation limits (`x₁ = 1.75`, `x₂ = 2.8125`, `x₃ = 8.72265625`, growing until float overflow).
 - **Newton zero derivative (`f(x) = x^2 - 2`, `x₀ = 0.0`):** Newton–Raphson shows **Stopped without convergence**, displays **Last valid estimate** `0` with **Iterations** `0`, and renders a horizontal tangent (`y = -2`) in the tangent plot explaining that `f'(x) = 0` never crosses the x-axis.
 
 ## Pending review
 
-The group still needs to confirm the instructor's preferred error convention, finish Kurt's interface redesign and Jazylle's independent numerical check, and review the interface on its presentation device.
+The group still needs to confirm the instructor's preferred error convention, finish Kurt's interface redesign and review the interface on its presentation device.
