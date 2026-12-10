@@ -12,14 +12,14 @@ import plotly.graph_objects as go
 import streamlit as st
 
 from iteraroot.solvers import SolveResult
-
-
-# Newton style agreed with Kurt (matches the Newton color in app.py).
-CURVE_COLOR = "#087e8b"
-AXIS_COLOR = "#8796a5"
-NEWTON_COLOR = "#6b52ae"
-NEXT_COLOR = "#d67b21"
-GUIDE_COLOR = "#b3c7cd"
+from iteraroot.theme import (
+    AXIS_GUIDE as AXIS_COLOR,
+    CURVE_COLOR,
+    NEWTON_COLOR,
+    NEWTON_GUIDE as GUIDE_COLOR,
+    NEWTON_NEXT_COLOR as NEXT_COLOR,
+    apply_telemetry_layout,
+)
 
 
 def _safe(function: Callable[[float], float], x: float) -> float | None:
@@ -133,14 +133,13 @@ def make_newton_figure(
     y_pad = max((y_high - y_low) * 0.1, 0.1)
 
     fig.update_layout(
-        title=f"Newton–Raphson Tangent — Step {selected}",
-        template="plotly_white",
-        height=520,
         xaxis=dict(title="x", range=[lower, upper], zeroline=False),
         yaxis=dict(title="y", range=[y_low - y_pad, y_high + y_pad]),
-        legend=dict(orientation="h"),
-        margin=dict(l=30, r=20, t=60, b=30),
-        hovermode="closest",
+    )
+    apply_telemetry_layout(
+        fig,
+        title=f"Newton–Raphson Tangent — Step {selected}",
+        height=440,
     )
     return fig
 

@@ -1,9 +1,14 @@
+[server]
+enableStaticServing = true
+
 [theme]
-primaryColor = "#087e8b"
-backgroundColor = "#ffffff"
-secondaryBackgroundColor = "#f0f6f8"
-textColor = "#172c3a"
-font = "sans serif"
+base = "light"
+primaryColor = "#087E8B"
+backgroundColor = "#F8F4EC"
+secondaryBackgroundColor = "#EFE9DC"
+textColor = "#141A1E"
+font = "sans-serif"
+codeFont = "monospace"
 
 [browser]
 gatherUsageStats = false
