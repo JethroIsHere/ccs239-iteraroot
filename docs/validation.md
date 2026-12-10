@@ -75,4 +75,4 @@ Independent hand calculations for `f(x) = x^3 + x - 1` starting at `x₀ = 0.5` 
 
 ## Pending review
 
-The group still needs to confirm the instructor's preferred error convention, finish Kurt's interface redesign and review the interface on its presentation device.
+The group still needs to confirm the instructor's preferred error convention, review the redesigned interface on its presentation device.
