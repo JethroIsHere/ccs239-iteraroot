@@ -241,7 +241,7 @@ if "run" in st.session_state:
         is_fp = result.method == "Fixed Point Iteration"
         card_key = "card_fixed_point" if is_fp else "card_newton"
         pill_class = "ir-pill-fp" if is_fp else "ir-pill-nr"
-        index_tag = "03 // FIXED POINT" if is_fp else "06 // NEWTON–RAPHSON"
+        index_tag = "03 // FIXED POINT" if is_fp else "04 // NEWTON–RAPHSON"
 
         with column:
             with st.container(key=card_key):
@@ -294,7 +294,7 @@ if "run" in st.session_state:
             cobweb_col, newton_col = st.columns(2)
             with cobweb_col:
                 with st.container(key="cobweb_slot"):
-                    st.markdown('<div class="ir-kicker">03 // COBWEB GEOMETRY</div>', unsafe_allow_html=True)
+                    st.markdown('<div class="ir-kicker">05 // COBWEB GEOMETRY</div>', unsafe_allow_html=True)
                     st.markdown("### Fixed Point Iteration — Cobweb Visualization")
                     render_cobweb(
                         g=run["g"],
@@ -318,7 +318,7 @@ if "run" in st.session_state:
         else:
             if fixed_result is not None:
                 with st.container(key="cobweb_slot"):
-                    st.markdown('<div class="ir-kicker">03 // COBWEB GEOMETRY</div>', unsafe_allow_html=True)
+                    st.markdown('<div class="ir-kicker">05 // COBWEB GEOMETRY</div>', unsafe_allow_html=True)
                     st.markdown("### Fixed Point Iteration — Cobweb Visualization")
                     render_cobweb(
                         g=run["g"],
@@ -342,7 +342,7 @@ if "run" in st.session_state:
 
         # Global Comparison Overview Plots
         with st.container(key="overview_panel"):
-            st.markdown('<div class="ir-kicker">04 // GLOBAL CONVERGENCE OVERVIEW</div>', unsafe_allow_html=True)
+            st.markdown('<div class="ir-kicker">07 // GLOBAL CONVERGENCE OVERVIEW</div>', unsafe_allow_html=True)
             xs = np.linspace(run["left"], run["right"], 600)
             ys = []
             for value in xs:
@@ -421,7 +421,7 @@ if "run" in st.session_state:
 
     with table_tab:
         with st.container(key="tables_panel"):
-            st.markdown('<div class="ir-kicker">05 // ITERATION LEDGER & EXPORT</div>', unsafe_allow_html=True)
+            st.markdown('<div class="ir-kicker">08 // ITERATION LEDGER & EXPORT</div>', unsafe_allow_html=True)
             st.caption(
                 "Row 0 is the initial guess and is not counted as an iteration. Absolute step is |xₙ−xₙ₋₁|, "
                 "not the unknown true root error. Relative step is unavailable when xₙ=0."
